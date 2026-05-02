@@ -1,0 +1,50 @@
+# ============================================================
+# 本地行情仓配置文件
+# ============================================================
+
+duckdb:
+  path: ~/.data/duckdb/market/market.duckdb
+
+tickflow:
+  api_key_env: TICKFLOW_API_KEY          # 从环境变量读取（免费模式可省略）
+  use_free_mode: true                    # 使用免费模式（无需 API key）
+  endpoint: https://api.tickflow.com/v1
+  rate_limit_rps: 1                      # 免费服务限制：60次/分钟 = 1次/秒
+  max_retries: 3
+
+sync:
+  incremental_days: 30                    # 增量回溯天数
+  rotation_batch_size: 200                # 每天全量刷新标的总数
+  full_history_start: "2010-01-01"        # 全量回溯起始
+
+indices:
+  - symbol: sh.000001
+    name: 上证指数
+    category: scale
+  - symbol: sz.399001
+    name: 深证成指
+    category: scale
+  - symbol: sz.399006
+    name: 创业板指
+    category: scale
+  - symbol: sh.000688
+    name: 科创50
+    category: scale
+  - symbol: sh.000016
+    name: 上证50
+    category: scale
+  - symbol: sh.000300
+    name: 沪深300
+    category: scale
+  - symbol: sh.000905
+    name: 中证500
+    category: scale
+  - symbol: sh.000852
+    name: 中证1000
+    category: scale
+
+logging:
+  level: INFO
+  file: logs/sync.log
+  max_bytes: 10485760                     # 10MB 轮转
+  backup_count: 30
